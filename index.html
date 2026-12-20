@@ -16,14 +16,11 @@
   <section class="panel" aria-labelledby="in-title">
     <h2 id="in-title">お店の数字を入れてください</h2>
 
-    <label class="field">
-      <span class="label">1か月の予約の組数</span>
-      <span class="row"><input id="groups" type="number" inputmode="numeric" min="0" step="1"><span class="unit">組</span></span>
-    </label>
-    <label class="field">
-      <span class="label">1組の人数</span>
-      <span class="row"><input id="people" type="number" inputmode="numeric" min="0" step="1"><span class="unit">人</span></span>
-    </label>
+    <div class="field">
+      <span class="label">1か月の予約の組数（人数ごと）</span>
+      <p class="small">使わない人数は、0のままで大丈夫です。</p>
+      <div id="sizes"></div>
+    </div>
 
     <div class="field">
       <span class="label">時間帯</span>

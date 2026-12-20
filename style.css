@@ -36,3 +36,5 @@ input[type=number]:focus{outline:none;border-color:var(--accent)}
 .note ul{margin:0;padding-left:20px}
 .note a{color:var(--accent);display:inline-block;padding:6px 0}
 [hidden]{display:none!important}
+.size-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.size-label{width:5.5em;font-size:16px;font-weight:700}

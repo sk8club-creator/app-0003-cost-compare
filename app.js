@@ -4,8 +4,8 @@
 const config = {
   checkedDate: "2026年12月20日",  // 料金を確認した日
   defaults: {
-    groups: 20,                   // 1か月の予約の組数
-    people: 4,                    // 1組の人数
+    maxPeople: 10,                // 1組の人数は、1人〜この人数まで入力できる
+    counts: { 4: 20 },            // 人数ごとの組数の初期値（4人の組が20組）
     time: "night",                // night（夜）/ day（昼）
     ownMonthly: 3000,             // お店オリジナルの月額保守費（円）
     ownInitial: 30000             // お店オリジナルの初期費用（円）
@@ -35,7 +35,9 @@ const yen = n => "約" + comma(n) + "円";
 
 // 計算（画面に依存しない）
 function calculate(input, cfg) {
-  const total = input.groups * input.people;            // 1か月の人数合計
+  // input.counts[0] が「1人の組」の数、counts[1] が「2人の組」…
+  const groups = input.counts.reduce((s, c) => s + c, 0);                 // 組数の合計
+  const total = input.counts.reduce((s, c, i) => s + c * (i + 1), 0);     // 1か月の人数合計
   const make = (plan, monthly, initial) => {
     const fee = plan.fee[input.time];
     const month = monthly + total * fee;                // 1か月の費用
@@ -48,14 +50,15 @@ function calculate(input, cfg) {
   const saving = cheapest.month - own.month;            // 1か月で安くなる額
   // 初期費用を取り戻すまでの月数（切り上げ）。差が出ないときは null
   const payback = saving > 0 ? (own.initial > 0 ? Math.ceil(own.initial / saving) : 0) : null;
-  return { total, portals, own, cheapest, diff, saving, payback };
+  return { groups, total, portals, own, cheapest, diff, saving, payback };
 }
 
 // 入力のチェック。問題があれば、やさしい案内文を返す（なければ空文字）
 function check(raw) {
   const isNum = v => typeof v === "number" && isFinite(v);
-  if (!isNum(raw.groups) || raw.groups <= 0) return "予約の組数を、1以上の数字で入れてください。";
-  if (!isNum(raw.people) || raw.people <= 0) return "1組の人数を、1以上の数字で入れてください。";
+  if (raw.counts.some(c => !isNum(c) || c < 0 || c !== Math.floor(c)))
+    return "組数は、0以上の整数（1, 2, 3…）で入れてください。";
+  if (raw.counts.every(c => c === 0)) return "どれか1つ以上の人数に、組数を入れてください。";
   if (!isNum(raw.ownMonthly) || raw.ownMonthly < 0) return "月額保守費を、0円以上の数字で入れてください。";
   if (!isNum(raw.ownInitial) || raw.ownInitial < 0) return "初期費用を、0円以上の数字で入れてください。";
   return "";
@@ -74,6 +77,9 @@ if (typeof document !== "undefined") {
   const $ = id => document.getElementById(id);
   const state = { time: config.defaults.time };
   const num = id => { const s = $(id).value.trim(); return s === "" ? NaN : Number(s); };
+  // 人数ごとの組数。空の欄は0組として数える
+  const countOf = i => { const s = $("size" + i).value.trim(); return s === "" ? 0 : Number(s); };
+  const readCounts = () => Array.from({ length: config.defaults.maxPeople }, (_, i) => countOf(i + 1));
 
   function bars(el, rows, key, scope, time) {
     const max = Math.max(...rows.map(r => r[key]), 1);
@@ -100,7 +106,7 @@ if (typeof document !== "undefined") {
   }
 
   function render() {
-    const input = { groups: num("groups"), people: num("people"), time: state.time,
+    const input = { counts: readCounts(), time: state.time,
                     ownMonthly: num("monthly"), ownInitial: num("initial") };
     const msg = check(input);
     $("error").hidden = !msg;
@@ -109,8 +115,7 @@ if (typeof document !== "undefined") {
     if (msg) return;
 
     const r = calculate(input, config);
-    $("total-people").textContent = "1か月の人数：" + comma(r.total) + "人（" + input.groups +
-      "組 × " + input.people + "人）／ " + config.timeLabel[input.time];
+    $("total-people").textContent = "1か月：" + comma(r.groups) + "組・合計" + comma(r.total) + "人／ " + config.timeLabel[input.time];
 
     const v = $("verdict"); v.textContent = "";
     const line = document.createElement("span");
@@ -132,8 +137,17 @@ if (typeof document !== "undefined") {
   }
 
   function init() {
-    $("groups").value = config.defaults.groups;
-    $("people").value = config.defaults.people;
+    const box = $("sizes");
+    for (let n = 1; n <= config.defaults.maxPeople; n++) {
+      const row = document.createElement("label"); row.className = "size-row";
+      const t = document.createElement("span"); t.className = "size-label"; t.textContent = n + "人の組";
+      const inp = document.createElement("input");
+      inp.type = "number"; inp.id = "size" + n; inp.min = "0"; inp.step = "1"; inp.inputMode = "numeric";
+      inp.value = config.defaults.counts[n] || 0;
+      inp.addEventListener("input", render);
+      const u = document.createElement("span"); u.className = "unit"; u.textContent = "組";
+      row.append(t, inp, u); box.appendChild(row);
+    }
     $("monthly").value = config.defaults.ownMonthly;
     $("initial").value = config.defaults.ownInitial;
     $("checked").textContent = config.checkedDate;
@@ -143,7 +157,7 @@ if (typeof document !== "undefined") {
       a.href = l.url; a.textContent = l.label; a.target = "_blank"; a.rel = "noopener";
       li.appendChild(a); ul.appendChild(li);
     });
-    ["groups", "people", "monthly", "initial"].forEach(id => $(id).addEventListener("input", render));
+    ["monthly", "initial"].forEach(id => $(id).addEventListener("input", render));
     document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => {
       state.time = b.dataset.time;
       document.querySelectorAll(".seg button").forEach(x => {
