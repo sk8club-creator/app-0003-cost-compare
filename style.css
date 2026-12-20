@@ -1,0 +1,39 @@
+:root{--bg:#f6f4ef;--card:#fff;--text:#222;--sub:#666;--line:#e3dfd6;--own:#1a7f5a;--other:#9aa5b1;--best:#c0392b;--accent:#1a7f5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.6}
+header{background:var(--accent);color:#fff;padding:20px 16px}
+h1{margin:0 0 6px;font-size:22px}
+.lead{margin:0;font-size:15px;opacity:.95}
+main{max-width:640px;margin:0 auto;padding:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+h2{margin:0 0 12px;font-size:18px}
+.small{font-size:14px;color:var(--sub);margin:0 0 10px}
+.field{display:block;margin-bottom:16px}
+.label{display:block;font-weight:700;margin-bottom:6px;font-size:15px}
+.row{display:flex;align-items:center;gap:8px}
+input[type=number]{flex:1;min-width:0;height:52px;font-size:20px;padding:0 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
+input[type=number]:focus{outline:none;border-color:var(--accent)}
+.unit{width:2em;font-size:16px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;height:52px;font-size:18px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.error{color:var(--best);font-weight:700;margin:0}
+.verdict{border-radius:10px;padding:14px;font-size:18px;font-weight:700;background:#e8f5ef;margin-bottom:12px}
+.verdict.bad{background:#fdecea}
+.verdict .big{display:block;font-size:28px;margin-top:4px}
+.facts div{padding:10px 0;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--sub)}
+.facts dd{margin:0;font-size:19px;font-weight:700}
+.bar-item{margin-bottom:14px}
+.bar-head{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:4px}
+.bar-head b{white-space:nowrap}
+.bar-track{background:#eee;border-radius:6px;height:22px;overflow:hidden}
+.bar{height:100%;background:var(--other);border-radius:6px;min-width:2px;transition:width .3s}
+.bar.own{background:var(--own)}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;margin-left:6px;color:#fff;background:var(--best)}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.card.own{border-color:var(--own);border-width:2px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:2px 0;font-size:14px;color:var(--sub)}
+.card .price{font-size:15px;color:var(--text)}
+.note{font-size:12px;color:var(--sub);padding:0 4px 24px}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>予約システムの費用くらべ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>予約システムの費用くらべ</h1>
+  <p class="lead">お店オリジナルの予約システムと、ホットペッパーグルメ・ぐるなびの費用をくらべます。</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="in-title">
+    <h2 id="in-title">お店の数字を入れてください</h2>
+
+    <label class="field">
+      <span class="label">1か月の予約の組数</span>
+      <span class="row"><input id="groups" type="number" inputmode="numeric" min="0" step="1"><span class="unit">組</span></span>
+    </label>
+    <label class="field">
+      <span class="label">1組の人数</span>
+      <span class="row"><input id="people" type="number" inputmode="numeric" min="0" step="1"><span class="unit">人</span></span>
+    </label>
+
+    <div class="field">
+      <span class="label">時間帯</span>
+      <div class="seg" role="group" aria-label="時間帯">
+        <button type="button" data-time="night" class="on" aria-pressed="true">夜</button>
+        <button type="button" data-time="day" aria-pressed="false">昼</button>
+      </div>
+    </div>
+
+    <label class="field">
+      <span class="label">お店オリジナルの月額保守費</span>
+      <span class="row"><input id="monthly" type="number" inputmode="numeric" min="0" step="500"><span class="unit">円</span></span>
+    </label>
+    <label class="field">
+      <span class="label">お店オリジナルの初期費用</span>
+      <span class="row"><input id="initial" type="number" inputmode="numeric" min="0" step="1000"><span class="unit">円</span></span>
+    </label>
+    <p id="error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel" aria-labelledby="sum-title">
+    <h2 id="sum-title">結果</h2>
+    <p id="total-people" class="small"></p>
+    <div id="verdict" class="verdict"></div>
+    <dl class="facts">
+      <div><dt>いちばん安いポータル</dt><dd id="cheap-name"></dd></div>
+      <div><dt>1年の差額（お店オリジナルとくらべて）</dt><dd id="diff"></dd></div>
+      <div><dt>初期費用を取り戻すまで</dt><dd id="payback"></dd></div>
+    </dl>
+  </section>
+
+  <section class="panel" aria-labelledby="m-title">
+    <h2 id="m-title">1か月の費用</h2>
+    <div id="chart-month" class="chart"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="y-title">
+    <h2 id="y-title">1年の費用</h2>
+    <p class="small">お店オリジナルは初期費用をふくみます。</p>
+    <div id="chart-year" class="chart"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="c-title">
+    <h2 id="c-title">くわしい内わけ</h2>
+    <div id="cards"></div>
+  </section>
+
+  <p class="note" id="note"></p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
