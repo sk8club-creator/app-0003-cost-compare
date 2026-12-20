@@ -44,12 +44,13 @@
     <p id="error" class="error" role="alert" hidden></p>
   </section>
 
+  <div id="results">
   <section class="panel" aria-labelledby="sum-title">
     <h2 id="sum-title">結果</h2>
     <p id="total-people" class="small"></p>
     <div id="verdict" class="verdict"></div>
     <dl class="facts">
-      <div><dt>いちばん安いポータル</dt><dd id="cheap-name"></dd></div>
+      <div><dt>ポータルでいちばん安いもの</dt><dd id="cheap-name"></dd></div>
       <div><dt>1年の差額（お店オリジナルとくらべて）</dt><dd id="diff"></dd></div>
       <div><dt>初期費用を取り戻すまで</dt><dd id="payback"></dd></div>
     </dl>
@@ -62,16 +63,22 @@
 
   <section class="panel" aria-labelledby="y-title">
     <h2 id="y-title">1年の費用</h2>
-    <p class="small">お店オリジナルは初期費用をふくみます。</p>
+    <p class="small">お店オリジナルだけ、初期費用をふくみます。</p>
     <div id="chart-year" class="chart"></div>
   </section>
+  </div>
 
-  <section class="panel" aria-labelledby="c-title">
-    <h2 id="c-title">くわしい内わけ</h2>
-    <div id="cards"></div>
+  <section class="panel" aria-labelledby="r-title">
+    <h2 id="r-title">役割のちがい</h2>
+    <p class="role"><b>ポータル：</b>新しいお客さんを呼ぶ力があります。</p>
+    <p class="role"><b>お店オリジナル：</b>人数ごとの手数料がかからず、常連さん向きです。</p>
   </section>
 
-  <p class="note" id="note"></p>
+  <footer class="note">
+    <p>手数料は税抜。初期費用はポータルには含みません。金額は変わることがあります。確認日：<span id="checked"></span></p>
+    <p>確認元（公式の料金ページなど）：</p>
+    <ul id="links"></ul>
+  </footer>
 </main>
 
 <script src="app.js"></script>
